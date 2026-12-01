@@ -58,6 +58,8 @@ On 2026-12-01, `tools/probe_usb_modes.py --switch-config --eject` successfully s
 
 The same kernel log includes a FAT dirty/unclean-unmount warning and an offline WRITE error at sector 4 with a lost async page write during the config switch. This establishes a failed host write attempt; it does not establish whether any data reached the device. Treat device contents and filesystem state as unverified until the live device is checked. Physical Off / Play in Order / Shuffle switch states and control-button transitions have not been recorded. Full output is saved as `usb/phase2-mode-probe.log`; the SysInfo recapture also succeeded and rewrote the existing 3,341-byte plist.
 
+Follow-up host checks confirmed the device is now unmounted, reports its expected 1.9G capacity, and has block read-only enabled (`RO=1`, `blockdev --getro` = `1`). This restores a safe read-only inspection state, but does not by itself verify filesystem contents or prove that the failed write had no effect.
+
 ## 4. Reversible on-device test preparation
 
 `tools/prepare_sync_test.py` has generated a staged test tree under `analysis/test_sync/`. It contains two short AAC tones (440 Hz and 880 Hz), a rebuilt `iTunesSD` that places them first in the master list and adds a two-track test playlist, and VoiceOver prompt files that test uppercase versus lowercase hexadecimal ID filenames. The original `iTunesSD` is saved as `analysis/test_sync/iTunesSD.orig` for rollback. The staged tree is separate from the preserved source image.
@@ -86,5 +88,6 @@ Phase 2's offline reconnaissance and configuration-switch test are complete. STO
 - Do not query the known problematic Debug Descriptor while the device is in use.
 - Re-check `lsblk -o NAME,RO` and restore block-level read-only state after any USB re-enumeration.
 - After the 2026-12-01 configuration-switch run, check `lsblk -o NAME,RO,SIZE`, `findmnt`, and kernel messages before further device operations. Do not run `fsck` or deploy test files until the device and recovery plan have been reviewed.
+- The follow-up check now reports `/dev/sda` unmounted, 1.9G, and read-only. Keep it in this state pending review of the write error and filesystem condition.
 - If running the staged sync test, preserve the original `iTunesSD`, use the rollback procedure in `phase2-report.md`, cleanly unmount, and record physical playback and VoiceOver observations separately from the offline preparation result.
 - No firmware flashing, firmware modification, or BootROM extraction was performed.
