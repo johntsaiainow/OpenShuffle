@@ -1,0 +1,35 @@
+[2026-12-01T08:33:45Z] Found sysfs USB device: /sys/bus/usb/devices/3-1
+[2026-12-01T08:33:45Z] Initial snapshot: {'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:33:45Z] lsusb -d 05ac: -> rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen
+[2026-12-01T08:33:45Z] Switching bConfigurationValue from 1 -> 2
+[2026-12-01T08:33:47Z] Snapshot in config 2: {'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '2', 'bMaxPower': '100mA', 'configuration': 'iPod USB Interface', 'bNumInterfaces': '1'}
+[2026-12-01T08:33:47Z] lsusb after config 2: rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen
+[2026-12-01T08:34:14Z] Restored config 1: {'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:14Z] Sending SCSI STOP UNIT via sg_start --stop /dev/sda
+[2026-12-01T08:34:14Z] rc=52: sg_start failed: No such file or directory
+[2026-12-01T08:34:15Z] t+1s: lsusb=(rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen) snap={'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:16Z] t+2s: lsusb=(rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen) snap={'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:17Z] t+3s: lsusb=(rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen) snap={'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:18Z] t+4s: lsusb=(rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen) snap={'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:19Z] t+5s: lsusb=(rc=0: Bus 003 Device 037: ID 05ac:1302 Apple, Inc. iPod Shuffle 3.Gen) snap={'busnum': '3', 'devnum': '37', 'idVendor': '05ac', 'idProduct': '1302', 'bcdDevice': '0001', 'speed': '480', 'bConfigurationValue': '1', 'bMaxPower': '500mA', 'configuration': '', 'bNumInterfaces': '1'}
+[2026-12-01T08:34:19Z] Recent kernel USB/sd log:
+rc=0: Dec 01 00:33:28 baihu kernel:  sda:
+Dec 01 00:33:28 baihu kernel: sd 0:0:0:0: [sda] Attached SCSI removable disk
+Dec 01 00:33:28 baihu kernel: FAT-fs (sda): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 01 00:33:45 baihu kernel: device offline error, dev sda, sector 4 op 0x1:(WRITE) flags 0x800000 phys_seg 1 prio class 2
+Dec 01 00:33:45 baihu kernel: Buffer I/O error on dev sda, logical block 1, lost async page write
+Dec 01 00:33:45 baihu kernel: usb-storage 3-1:2.0: USB Mass Storage device detected
+Dec 01 00:33:45 baihu kernel: scsi host1: usb-storage 3-1:2.0
+Dec 01 00:34:13 baihu kernel: scsi 1:0:0:0: Direct-Access     Apple    iPod             2.70 PQ: 0 ANSI: 2
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: Attached scsi generic sg0 type 0
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Read Capacity(10) failed: Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Sense not available.
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] 0 512-byte logical blocks: (0 B/0 B)
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] 0-byte physical blocks
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Write Protect is off
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Mode Sense: 00 00 00 00
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Asking for cache data failed
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Assuming drive cache: write through
+Dec 01 00:34:13 baihu kernel: sd 1:0:0:0: [sda] Attached SCSI removable disk
+Dec 01 00:34:13 baihu kernel: usb-storage 3-1:1.0: USB Mass Storage device detected
+Dec 01 00:34:13 baihu kernel: scsi host0: usb-storage 3-1:1.0

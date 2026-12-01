@@ -89,7 +89,12 @@ sudo sync && sudo umount /mnt/ipod_test && sudo blockdev --setro /dev/sda
 
 ---
 
-## 5. Hardware Execution Results (Pending Live Run)
+## 5. Hardware Execution Results
 
-- [ ] **Option 2 (`probe_usb_modes.py`)**: Awaiting privileged execution log (`usb/phase2-mode-probe.log`).
+- [x] **SysInfo capture**: `tools/read_scsi_sysinfo.py` successfully queried VPD `0x80` (35 bytes), `0x83` (16 bytes), and Apple VPD subpages `0xC2`–`0xCF`, and wrote the 3,341-byte `usb/sysinfo.xml`.
+- [x] **USB configuration switch**: On 2026-12-01, configuration 1→2→1 succeeded. Configuration 2 remained enumerated as `05ac:1302`, advertised `100mA`, and exposed the string `iPod USB Interface`; configuration 1 was restored with `500mA` advertised.
+- [x] **SCSI STOP attempt / post-switch observation**: `sg_start --stop /dev/sda` failed with return code 52 (`No such file or directory`). The device continued to enumerate at configuration 1 during the following five-second observation, but the kernel logged capacity-read failures and a zero-byte block device after re-enumeration.
+- [x] **Safety event recorded**: The kernel log also reported the FAT volume had not been properly unmounted and logged an offline write error at sector 4 with a lost asynchronous page write during the configuration switch. This is an observed failed host write; whether any data reached the device is unknown. Do not run the on-device sync payload until the block device's capacity, mount state, filesystem health, and read-only state have been checked.
 - [ ] **Option 1 (`test_sync` playback + VoiceOver A/B)**: Awaiting physical headphone playback & VoiceOver observation.
+
+Full probe output is preserved in `usb/phase2-mode-probe.log`. The configuration-switch behavior is now documented, but STOP/eject did not succeed and playback/VoiceOver validation remains pending.

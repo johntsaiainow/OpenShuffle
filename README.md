@@ -25,7 +25,7 @@ See [docs/roadmap.md](docs/roadmap.md) for the full phased roadmap.
 - **Phase 2 USB Reconnaissance & Test Preparation** ([docs/phase1-phase2-report.md](docs/phase1-phase2-report.md)):
   - Captured USB descriptors, SCSI inquiry/VPD, Apple SysInfo, and documented USB re-enumeration/read-only quirks.
   - Verified the preserved image and map checksums; generated a reversible two-track/VoiceOver test payload.
-  - Live configuration/eject experiments and physical playback/VoiceOver observations remain pending; they require an interactive device session and headphone listening.
+  - Configuration 1→2→1 was tested and restored; SCSI STOP failed, and kernel logs recorded capacity errors plus a failed write during re-enumeration. Check the live device before further I/O; playback/VoiceOver still needs headphone observation.
 
 ## Repository Layout
 

@@ -10,3 +10,4 @@ rom/*.bin
 # Temporary files
 *.tmp
 *.log
+!usb/phase2-mode-probe.log

@@ -52,9 +52,11 @@ SysInfo also reports Speakable PCM at 22,050 Hz, category folders, and `TRSS=id`
 
 ### 3.3 Host and device behavior already observed
 
-The captured privileged `lsusb -v` query resolved the second configuration's string but querying an unsupported Debug Descriptor caused disconnect/re-enumeration. The kernel also resets `/dev/sda` to writable after USB re-enumeration, so read-only protection must be checked and re-applied after reconnect. These observations are documented in `docs/phase2-usb-and-scsi.md`.
+The captured privileged `lsusb -v` query resolved the second configuration's string but querying an unsupported Debug Descriptor caused disconnect/re-enumeration. The kernel also resets `/dev/sda` to writable after USB re-enumeration, so read-only protection must be checked and re-applied after reconnect.
 
-The scripted probe `tools/probe_usb_modes.py` can request configuration 1→2→1 and issue SCSI STOP UNIT, logging snapshots and kernel messages. It has not been run in this session; no claims are made about the results of those operations. Physical Off / Play in Order / Shuffle switch states and control-button transitions have not been recorded.
+On 2026-12-01, `tools/probe_usb_modes.py --switch-config --eject` successfully switched configuration 1→2→1. Configuration 2 stayed enumerated as `05ac:1302`, advertised 100mA, and identified itself as `iPod USB Interface`; configuration 1 was restored and advertised 500mA. The subsequent `sg_start --stop /dev/sda` failed with rc 52 (`No such file or directory`). Over the next five seconds the USB device remained visible, but the kernel logged SCSI capacity failures and a 0-byte block device.
+
+The same kernel log includes a FAT dirty/unclean-unmount warning and an offline WRITE error at sector 4 with a lost async page write during the config switch. This establishes a failed host write attempt; it does not establish whether any data reached the device. Treat device contents and filesystem state as unverified until the live device is checked. Physical Off / Play in Order / Shuffle switch states and control-button transitions have not been recorded. Full output is saved as `usb/phase2-mode-probe.log`; the SysInfo recapture also succeeded and rewrote the existing 3,341-byte plist.
 
 ## 4. Reversible on-device test preparation
 
@@ -69,17 +71,20 @@ The test is designed to leave `iTunesDB` and `iTunesControl` untouched and to te
 | Phase 1 preservation, layout, database parsing, and offline rebuild | Complete | Findings in `phase1-storage-and-databases.md`; recovery image checksums verified. |
 | Phase 2 USB descriptors, SCSI inquiry/VPD, SysInfo analysis | Complete | Captures in `usb/`; analysis in `phase2-usb-and-scsi.md`. |
 | Phase 2 reversible sync/VoiceOver test payload | Prepared | `analysis/test_sync/`; deploy only during a controlled live-device session, then capture playback and prompt observations and restore original `iTunesSD`. |
-| Config switching, STOP/eject, physical switch/button/remote/charging behavior | Pending | Run `tools/probe_usb_modes.py` against the connected device and document each physical state; verify read-only state after any reconnect. |
+| Config switching | Complete | 1→2→1 succeeded; second configuration reports `iPod USB Interface` / 100mA and original configuration was restored. See `usb/phase2-mode-probe.log`. |
+| SCSI STOP/eject and post-switch storage status | Partial / failed | STOP returned rc 52; kernel logged capacity read failures and 0-byte device. Check the live device before further I/O. |
+| Physical switch/button/remote/charging behavior | Pending | Observe Off / Play in Order / Shuffle and headphone remote behavior during a controlled session. |
 | Checksum/signature enforcement and minimum required files | Pending | Requires controlled on-device test and observation; current `sysinfo.xml` absence of hash keys is not proof of absent validation. |
 | Speakable track/playlist ID filename casing and VoiceOver triggers | Pending | Deploy prepared A/B files and record which prompts are actually spoken on hardware. |
 | Firmware and BootROM acquisition / analysis | Phase 3 | Not part of this report's Phase 1/2 work. |
 
-Phase 2 is complete as an offline reconnaissance and preparation milestone. The hardware behavior experiments remain open until device-side evidence is collected; marking them complete now would overstate the evidence.
+Phase 2's offline reconnaissance and configuration-switch test are complete. STOP/eject failed, and sync playback, VoiceOver, and physical control-state tests remain open. The logged storage errors also make checking the device's current mount, capacity, and read-only state the immediate next step; do not deploy the staged sync payload until the device is confirmed healthy and safely read-only or deliberately prepared for a controlled write test.
 
 ## 6. Safety and reproducibility notes
 
 - Keep the preserved image and map as the recovery baseline; both passed the recorded SHA-256 manifest check in this workspace.
 - Do not query the known problematic Debug Descriptor while the device is in use.
 - Re-check `lsblk -o NAME,RO` and restore block-level read-only state after any USB re-enumeration.
+- After the 2026-12-01 configuration-switch run, check `lsblk -o NAME,RO,SIZE`, `findmnt`, and kernel messages before further device operations. Do not run `fsck` or deploy test files until the device and recovery plan have been reviewed.
 - If running the staged sync test, preserve the original `iTunesSD`, use the rollback procedure in `phase2-report.md`, cleanly unmount, and record physical playback and VoiceOver observations separately from the offline preparation result.
 - No firmware flashing, firmware modification, or BootROM extraction was performed.
