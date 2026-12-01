@@ -1,0 +1,12 @@
+# Raw device images and binary dumps
+dumps/*.img
+dumps/*.bin
+dumps/*.raw
+
+# Firmware binaries
+firmware/*.bin
+rom/*.bin
+
+# Temporary files
+*.tmp
+*.log
