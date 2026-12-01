@@ -1,0 +1,17 @@
+P: /devices/pci0000:00/0000:00:14.0/usb3/3-1/3-1:1.0/host1/target1:0:0/1:0:0:0/block/sda
+M: sda
+J: b8:0
+U: block
+T: disk
+D: b 8:0
+N: sda
+L: 0
+Q: 140
+E: DEVPATH=/devices/pci0000:00/0000:00:14.0/usb3/3-1/3-1:1.0/host1/target1:0:0/1:0:0:0/block/sda
+E: DEVNAME=/dev/sda
+E: DEVTYPE=disk
+E: DISKSEQ=140
+E: MAJOR=8
+E: MINOR=0
+E: SUBSYSTEM=block
+

@@ -42,11 +42,12 @@
 - [x] Build a clean offline `iTunesSD` + `iTunesDB` validator/builder prototype (`tools/itunessd_sync.py`, verified bit-for-bit against the 11-track `iTunesSD`).
 
 ### Phase 2 — USB Protocol & On-Device Sync Validation
-- [ ] Capture full USB descriptors (`lsusb -v`), interface classes (MSC / HID / vendor), and kernel enumeration logs into `usb/`.
+- [x] Capture initial USB descriptors (`lsusb -v`, sysfs raw `82`-byte blob), `iConfiguration 4` (`"iPod USB Interface"`), topology, udev metadata, and SCSI Inquiry (`rev 2.70`) into `usb/` (`docs/phase2-usb-and-scsi.md`).
+- [x] Capture Apple SCSI VPD pages (`0x80`, `0x83`, `0xC0` -> `0xC2..0xCF`) into `usb/sysinfo.xml` via `tools/read_scsi_sysinfo.py` (`BuildID=1.1`, `FamilyID=132`, `ShadowDB=true` v2, `Speakable TRSS/PLSS=id`, `UpdateMethod=3`).
 - [ ] Document control-button / headphone-remote / charging / DFU or recovery mode transitions over USB.
 - [ ] Test minimal modifications on hardware (after full backup verification) to determine:
   - Whether firmware enforces any checksum, signature, or hash over `iTunesSD`, `iTunesDB`, or `iTunesControl`.
-  - Minimum required files/fields for track playback, playlists, and VoiceOver announcements.
+  - Minimum required files/fields for track playback, playlists, and VoiceOver announcements (`Speakable/Tracks/` & `Playlists/` exact filename format).
 
 ### Phase 3 — Firmware & BootROM Acquisition and Reverse Engineering
 - [ ] Acquire official Shuffle 3G firmware binary (from official updater/IPSW or device-side extraction) into `firmware/`.

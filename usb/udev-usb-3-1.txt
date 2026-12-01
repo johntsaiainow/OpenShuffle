@@ -1,0 +1,22 @@
+P: /devices/pci0000:00/0000:00:14.0/usb3/3-1
+M: 3-1
+R: 1
+J: c189:289
+U: usb
+T: usb_device
+D: c 189:289
+N: bus/usb/003/034
+L: 0
+V: usb
+E: DEVPATH=/devices/pci0000:00/0000:00:14.0/usb3/3-1
+E: DEVNAME=/dev/bus/usb/003/034
+E: DEVTYPE=usb_device
+E: DRIVER=usb
+E: PRODUCT=5ac/1302/1
+E: TYPE=0/0/0
+E: BUSNUM=003
+E: DEVNUM=034
+E: MAJOR=189
+E: MINOR=289
+E: SUBSYSTEM=usb
+
