@@ -9,7 +9,7 @@ Open-source reverse engineering, Linux sync tooling, and firmware/BootROM resear
 
 See [docs/roadmap.md](docs/roadmap.md) for the full phased roadmap.
 
-## Current Progress (Phase 1 Complete)
+## Current Progress (Phase 1 Complete; Phase 2 Analysis Complete)
 
 - **Hardware & Read-Only Preservation** ([docs/hardware.md](docs/hardware.md)):
   - Identified Apple iPod Shuffle 3rd Gen (`05ac:1302`, `2,025,842,688` bytes, `2048`-byte logical sectors).
@@ -22,6 +22,10 @@ See [docs/roadmap.md](docs/roadmap.md) for the full phased roadmap.
 - **Bit-for-Bit `iTunesSD` Prototype** ([tools/itunessd_sync.py](tools/itunessd_sync.py)):
   - Rebuilds `iTunesSD` directly from `iTunesDB` and validates disk audio paths.
   - Verified exact byte-for-byte (`4,424` bytes, matching SHA-256) reproduction of the device's 11-track `iTunesSD`.
+- **Phase 2 USB Reconnaissance & Test Preparation** ([docs/phase1-phase2-report.md](docs/phase1-phase2-report.md)):
+  - Captured USB descriptors, SCSI inquiry/VPD, Apple SysInfo, and documented USB re-enumeration/read-only quirks.
+  - Verified the preserved image and map checksums; generated a reversible two-track/VoiceOver test payload.
+  - Live configuration/eject experiments and physical playback/VoiceOver observations remain pending; they require an interactive device session and headphone listening.
 
 ## Repository Layout
 
