@@ -60,6 +60,8 @@ The same kernel log includes a FAT dirty/unclean-unmount warning and an offline 
 
 Follow-up host checks confirmed the device is now unmounted, reports its expected 1.9G capacity, and has block read-only enabled (`RO=1`, `blockdev --getro` = `1`). This restores a safe read-only inspection state, but does not by itself verify filesystem contents or prove that the failed write had no effect.
 
+A read-only path comparison against `analysis/mount/` found exactly one live-only path: `iPod_Control/iTunes/iTunesStats`. It is 360 bytes, identified only as generic `data`, with SHA-256 `a3ab8b4378016b81d45f6561f01a2501b1a50458b55858bc6a5e7a8fba68cecb` and FAT timestamp `2048-08-31 23:21:22 -0700`. The single added file occupies one cluster, matching the live-vs-image `fsck.vfat -n` count delta (158 vs 157 files; 161122 vs 161121 used clusters). This explains the count difference but not when or how the file was created. The live volume's FSInfo free-cluster summary still reports 0 while the scan counts 332487 free clusters; no repair has been attempted.
+
 ## 4. Reversible on-device test preparation
 
 `tools/prepare_sync_test.py` has generated a staged test tree under `analysis/test_sync/`. It contains two short AAC tones (440 Hz and 880 Hz), a rebuilt `iTunesSD` that places them first in the master list and adds a two-track test playlist, and VoiceOver prompt files that test uppercase versus lowercase hexadecimal ID filenames. The original `iTunesSD` is saved as `analysis/test_sync/iTunesSD.orig` for rollback. The staged tree is separate from the preserved source image.
@@ -74,13 +76,14 @@ The test is designed to leave `iTunesDB` and `iTunesControl` untouched and to te
 | Phase 2 USB descriptors, SCSI inquiry/VPD, SysInfo analysis | Complete | Captures in `usb/`; analysis in `phase2-usb-and-scsi.md`. |
 | Phase 2 reversible sync/VoiceOver test payload | Prepared | `analysis/test_sync/`; deploy only during a controlled live-device session, then capture playback and prompt observations and restore original `iTunesSD`. |
 | Config switching | Complete | 1→2→1 succeeded; second configuration reports `iPod USB Interface` / 100mA and original configuration was restored. See `usb/phase2-mode-probe.log`. |
-| SCSI STOP/eject and post-switch storage status | Partial / failed | STOP returned rc 52; kernel logged capacity read failures and 0-byte device. Check the live device before further I/O. |
+| SCSI STOP/eject and post-switch storage status | Partial / failed | STOP returned rc 52; kernel logged capacity read failures and 0-byte device. Follow-up shows the normal 1.9G capacity restored and the device unmounted/read-only. |
+| Current vs preserved file paths | Compared read-only | One additional live path, `iPod_Control/iTunes/iTunesStats` (360 bytes, one cluster); free-cluster summary discrepancy remains. |
 | Physical switch/button/remote/charging behavior | Pending | Observe Off / Play in Order / Shuffle and headphone remote behavior during a controlled session. |
 | Checksum/signature enforcement and minimum required files | Pending | Requires controlled on-device test and observation; current `sysinfo.xml` absence of hash keys is not proof of absent validation. |
 | Speakable track/playlist ID filename casing and VoiceOver triggers | Pending | Deploy prepared A/B files and record which prompts are actually spoken on hardware. |
 | Firmware and BootROM acquisition / analysis | Phase 3 | Not part of this report's Phase 1/2 work. |
 
-Phase 2's offline reconnaissance and configuration-switch test are complete. STOP/eject failed, and sync playback, VoiceOver, and physical control-state tests remain open. The logged storage errors also make checking the device's current mount, capacity, and read-only state the immediate next step; do not deploy the staged sync payload until the device is confirmed healthy and safely read-only or deliberately prepared for a controlled write test.
+Phase 2's offline reconnaissance and configuration-switch test are complete. STOP/eject failed. Read-only path comparison isolated one extra `iTunesStats` file, while the free-cluster summary remains inconsistent. Sync playback and VoiceOver tests still require controlled writes and remain deferred. Physical switch/button/remote observations can proceed without changing the disk; record those observations separately.
 
 ## 6. Safety and reproducibility notes
 
@@ -88,6 +91,6 @@ Phase 2's offline reconnaissance and configuration-switch test are complete. STO
 - Do not query the known problematic Debug Descriptor while the device is in use.
 - Re-check `lsblk -o NAME,RO` and restore block-level read-only state after any USB re-enumeration.
 - After the 2026-12-01 configuration-switch run, check `lsblk -o NAME,RO,SIZE`, `findmnt`, and kernel messages before further device operations. Do not run `fsck` or deploy test files until the device and recovery plan have been reviewed.
-- The follow-up check now reports `/dev/sda` unmounted, 1.9G, and read-only. Keep it in this state pending review of the write error and filesystem condition.
+- The follow-up check now reports `/dev/sda` unmounted, 1.9G, and read-only. Keep it in this state during physical button/remote checks; do not repair FAT or deploy sync test files until the free-cluster discrepancy and write event are reviewed.
 - If running the staged sync test, preserve the original `iTunesSD`, use the rollback procedure in `phase2-report.md`, cleanly unmount, and record physical playback and VoiceOver observations separately from the offline preparation result.
 - No firmware flashing, firmware modification, or BootROM extraction was performed.
