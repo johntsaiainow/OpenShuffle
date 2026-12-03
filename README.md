@@ -1,4 +1,23 @@
-# OpenShuffle
+<p align="center"><img src="docs/branding/banner.svg" alt="OpenShuffle — Free the Music. Preserve the Hardware." width="100%"></p>
+
+<p align="center"><strong>Free the Music. Preserve the Hardware.</strong></p>
+
+<p align="center">
+  <img alt="Platform: Linux" src="https://img.shields.io/badge/platform-Linux-24485c">
+  <img alt="Hardware: iPod Shuffle 3G" src="https://img.shields.io/badge/target-Shuffle_3G-487f86">
+  <img alt="Preservation: Read-only" src="https://img.shields.io/badge/preservation-read--only-2b887c">
+  <img alt="Research: Reverse Engineering" src="https://img.shields.io/badge/status-research_preview-c49d66">
+</p>
+
+<p align="center">
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="docs/hardware.md">Hardware</a> ·
+  <a href="docs/phase1-storage-and-databases.md">Database Research</a> ·
+  <a href="docs/phase1-phase2-report.md">Research Report</a> ·
+  <a href="#tools">Tools</a>
+</p>
+
+---
 
 Open-source reverse engineering, Linux sync tooling, and firmware/BootROM research for the **Apple iPod Shuffle 3rd Generation** (`VID 0x05ac`, `PID 0x1302`).
 
