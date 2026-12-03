@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="OpenShuffle portable music and engineering logo">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081627"/><stop offset="1" stop-color="#164556"/></linearGradient><linearGradient id="mint"><stop stop-color="#c1f1d9"/><stop offset="1" stop-color="#59bec9"/></linearGradient><linearGradient id="gold"><stop stop-color="#f5dc9f"/><stop offset="1" stop-color="#c09b63"/></linearGradient></defs>
+<rect width="512" height="512" rx="111" fill="url(#bg)"/><rect x="17" y="17" width="478" height="478" rx="101" stroke="#cba66d" stroke-width="8" fill="none"/>
+<rect x="113" y="76" width="286" height="360" rx="84" fill="#14374b" stroke="url(#mint)" stroke-width="9"/>
+<circle cx="256" cy="255" r="104" stroke="#8ddbcc" stroke-width="9" fill="#091e2c"/>
+<path d="M261 181 V294 Q261 310 245 316 Q221 323 214 304 Q209 283 235 279 Q250 277 261 285 L261 203 L320 191 V281 Q320 303 297 309 Q273 316 268 294 Q265 277 290 272 Q303 271 320 280 V175 Z" fill="url(#gold)"/>
+<path d="M168 124 H344 M256 393 V406" stroke="#83c9c4" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
